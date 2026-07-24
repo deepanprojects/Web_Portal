@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F8FAFC; /* College Web custom background */
+  --foreground: #475569; /* College Web body color */
+  --primary: #0B4F8C;
+  --secondary: #1565C0;
+  --accent: #FFC107;
+  --heading: #1E293B;
 }
 
 @theme inline {
@@ -10,17 +14,115 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Light mode slate palette mapping mapped to College Web colors */
+  --color-slate-950: #F8FAFC; /* Page Backgrounds */
+  --color-slate-900: #FFFFFF; /* Card / Panel Backgrounds */
+  --color-slate-850: #F1F5F9; /* Subtle borders / Inner grid slots */
+  --color-slate-800: #E2E8F0; /* Default Borders */
+  --color-slate-750: #CBD5E1;
+  --color-slate-700: #CBD5E1;
+  --color-slate-650: #94A3B8;
+  --color-slate-600: #94A3B8;
+  --color-slate-550: #64748B;
+  --color-slate-500: #64748B; /* Muted labels */
+  --color-slate-455: #475569;
+  --color-slate-450: #475569;
+  --color-slate-400: #475569; /* Secondary body text */
+  --color-slate-355: #334155;
+  --color-slate-350: #334155;
+  --color-slate-300: #334155; /* Normal text */
+  --color-slate-200: #1E293B;
+  --color-slate-100: #1E293B; /* Primary titles */
+
+  /* Override white text variables to render dark slate on light cards */
+  --color-white: #1E293B;
+
+  /* Map Amber color token to primary brand blue */
+  --color-amber-500: #0B4F8C; /* Brand Primary Blue */
+  --color-amber-600: #1565C0; /* Brand Hover Blue */
+  --color-amber-400: #FFC107; /* Accent Gold */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Ensure clean white text for blue actions */
+.bg-amber-500, 
+.bg-amber-600,
+.bg-indigo-600, 
+.bg-emerald-600, 
+.bg-blue-600, 
+.bg-red-500, 
+.bg-purple-500 {
+  color: #ffffff !important;
+}
+
+/* Ensure icons/text in solid elements inherit white */
+.bg-amber-500 *,
+.bg-amber-600 *,
+.bg-indigo-600 *, 
+.bg-emerald-600 *, 
+.bg-blue-600 *, 
+.bg-red-500 *, 
+.bg-purple-500 * {
+  color: #ffffff !important;
+}
+
+/* Gold Accent contrast styling (black text on gold status elements) */
+.bg-amber-400,
+.text-amber-400 {
+  color: #1E293B !important;
+}
+.bg-amber-400 * {
+  color: #1E293B !important;
+}
+
+/* Input elements border & ring refinements */
+input, select, textarea {
+  color: #1E293B !important;
+  background-color: #ffffff !important;
+  border-color: #CBD5E1 !important;
+}
+input::placeholder, textarea::placeholder {
+  color: #94A3B8 !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: #0B4F8C !important;
+  box-shadow: 0 0 0 1px #0B4F8C !important;
+}
+
+/* Premium Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-zoom-in {
+  animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
